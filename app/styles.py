@@ -26,7 +26,7 @@ MAIN_STYLE = """
                 image: url(down_arrow.png);
             }
             QPushButton {
-                background-color: #007BFF;
+                background-color: #0044c3;
                 color: white;
                 padding: 10px;
                 border-radius: 5px;
@@ -39,14 +39,34 @@ MAIN_STYLE = """
                 background-color: #cccccc;
             }
             QProgressBar {
-                border: 2px solid #007BFF;
+                border: 2px solid #0044c3;
                 border-radius: 5px;
                 text-align: center;
+                color: white;
             }
             QProgressBar::chunk {
-                background-color: #007BFF;
+                background-color: #0044c3;
             }
-
+            /* Alle Tabs (nicht ausgewählt) */
+            QTabBar::tab {
+                background: #b0b0b0;  /* grau */
+                color: black;
+                padding: 5px;
+                border-top-left-radius: 4px;
+                border-top-right-radius: 4px;
+            }
+        
+            /* Aktiver Tab */
+            QTabBar::tab:selected {
+                background: #0044c3;  /* dunkelblau */
+                color: white;
+            }
+        
+            /* Tabs beim Hovern */
+            QTabBar::tab:hover {
+                background: #007BFF;  /* blau */
+                color: white;
+            }
         """
 
 EXIT_BUTTON_STYLE = """

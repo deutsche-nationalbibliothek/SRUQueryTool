@@ -75,7 +75,7 @@ def dnb_sru(query, metadata, base_url, progress_signal, filename, is_running):
         else:
             loops = 1
         print("Records found: ", treffer)
-        print("Anzahl notwendiger Abfragen: ", loops)
+        print("Query loops necessary to get all results: ", loops)
 
         if treffer == 0:
             print("No results found.")
@@ -147,7 +147,13 @@ def dnb_sru(query, metadata, base_url, progress_signal, filename, is_running):
                     return
 
                 params.update({'startRecord': i})
-                r = requests.get(base_url, params=params)
+                sleep(0.5)
+                try:
+                    r = requests.get(base_url, params=params, verify=certifi.where(), timeout=30)
+                    r.raise_for_status()
+                except requests.RequestException as e:
+                    print("SRU request failed:", e)
+                    return "error"
                 xml = soup(r.content, features="xml")
                 if metadata == "oai_dc":
                     new_records = xml.find_all('record')
@@ -167,6 +173,8 @@ def dnb_sru(query, metadata, base_url, progress_signal, filename, is_running):
                 num_results = len(new_records)
                 progress_percent += progress_increment
                 progress_signal.emit(int(min(progress_percent, 100)))
+
+
 
                 # Add records:
                 with open(f"{filename}.xml", 'a', encoding="utf-8") as f:

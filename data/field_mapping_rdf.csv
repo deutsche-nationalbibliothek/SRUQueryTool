@@ -1,0 +1,19 @@
+name,rdf_field
+Titel,.//dc:title/text()
+Untertitel,.//rdau:P60493/text()
+Verfasser,.//rdau:P60327/text()
+Urheber,.//dcterms:creator/@rdf:resource
+Erscheinungsjahr,.//dcterms:issued/text()
+Verlag,.//dc:publisher/text()
+Erscheinungsort,.//rdau:P60163/text()
+Verlagsort und Verlag (Kombitext),.//rdau:P60333/text()
+ISBN,.//bibo:isbn13/text()
+OCLC-Nummer,".//dc:identifier[starts-with(text(),'(OCoLC)')]/text()"
+URN,.//umbel:isLike/@rdf:resource
+DDC-Sachgruppe,.//dc:subject/text()
+Sprache,.//dcterms:language/@rdf:resource
+Medientyp,.//rdau:P60050/@rdf:resource
+Inhaltstyp,.//rdau:P60049/@rdf:resource
+Datenträger,.//dcterms:medium/@rdf:resource
+Datenträgerformat,.//dcterms:format/@rdf:resource
+Lizenzhinweis,.//rdau:P60470/text()
